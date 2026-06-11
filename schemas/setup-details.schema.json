@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://otto.local/schemas/default-channel-discord/setup-details.schema.json",
+  "title": "Discord channel setup details",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "const": "discord_channel"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "token_absent",
+        "intent_missing",
+        "permission_denied",
+        "unavailable"
+      ]
+    },
+    "bot_configured": {
+      "type": "boolean"
+    },
+    "gateway_configured": {
+      "type": "boolean"
+    },
+    "slash_commands_available": {
+      "type": "boolean"
+    },
+    "components_available": {
+      "type": "boolean"
+    },
+    "thread_permissions": {
+      "type": "boolean"
+    },
+    "message_content_required": {
+      "const": false
+    },
+    "provider_capabilities": {
+      "type": "array",
+      "items": {
+        "const": "cap.default.channel.discord"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "provider",
+    "status",
+    "bot_configured",
+    "gateway_configured",
+    "slash_commands_available",
+    "components_available",
+    "thread_permissions",
+    "message_content_required"
+  ]
+}

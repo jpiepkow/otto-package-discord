@@ -1,0 +1,60 @@
+schema_version = 1
+package_id = "com.otto.discord"
+display_name = "Default Discord Channel"
+protocol_version = "otto.extension.rpc.v1"
+icon = "assets/icon.svg"
+tools = []
+triggers = []
+migrations = []
+redaction = []
+
+[runtime]
+command = "bin/otto-channel-discord"
+args = []
+idle_timeout_ms = 30000
+health_timeout_ms = 2000
+
+[build]
+command = "cargo build --release && mkdir -p bin && cp target/release/otto-channel-discord bin/otto-channel-discord"
+
+[provides.channel]
+version = 1
+
+[provides.notification]
+version = 1
+
+[[roles]]
+id = "role.default.channel.discord"
+kind = "channel_provider"
+display_name = "Default Discord channel provider"
+capabilities = ["cap.default.channel.discord"]
+
+[[schemas]]
+id = "schema.default.channel.discord.setup_details"
+path = "schemas/setup-details.schema.json"
+description = "Discord channel setup-check details"
+
+[[schemas]]
+id = "schema.default.channel.discord.channel_grant"
+path = "schemas/channel-grant.schema.json"
+description = "Discord channel grant scope"
+
+[[schemas]]
+id = "schema.default.channel.discord.setup_form"
+path = "ui/setup.form.json"
+description = "Discord channel setup form schema"
+
+[[setup_checks]]
+id = "setup.default.channel.discord.ready"
+display_name = "Discord channel ready"
+output_schema = "schema.default.channel.discord.setup_details"
+required_capabilities = ["cap.default.channel.discord"]
+
+[[ui_forms]]
+id = "discord_setup"
+display_name = "Discord channel setup"
+schema = "schema.default.channel.discord.setup_form"
+
+[[capabilities]]
+id = "cap.default.channel.discord"
+description = "Use Discord channel primitives for messages, threads, approvals, commands, notifications, and ask_human correlation."

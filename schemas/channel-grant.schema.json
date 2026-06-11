@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://otto.local/schemas/default-channel-discord/channel-grant.schema.json",
+  "title": "Discord channel grant scope",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "provider_binding_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "channel_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "thread_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "channel_ref",
+        "thread_ref"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "send",
+        "draft"
+      ]
+    },
+    "messages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "markdown"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "max_body_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4000
+        },
+        "metadata_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "formats",
+        "max_body_chars",
+        "metadata_keys"
+      ]
+    },
+    "threads": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow_create": {
+          "type": "boolean"
+        },
+        "title_prefix": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "correlation_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "allow_create",
+        "title_prefix",
+        "correlation_required"
+      ]
+    },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "approve_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "deny_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "correlation_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "enabled",
+        "approve_label",
+        "deny_label",
+        "correlation_required"
+      ]
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "register": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "register",
+        "name",
+        "description"
+      ]
+    },
+    "notifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "run_started",
+              "run_blocked",
+              "run_completed",
+              "approval_requested",
+              "human_response_received"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "enabled",
+        "events"
+      ]
+    },
+    "ask_human": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "timeout_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "correlation_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "reply_message_ref_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "enabled",
+        "timeout_seconds",
+        "correlation_prefix",
+        "reply_message_ref_required"
+      ]
+    }
+  },
+  "required": [
+    "provider_binding_id",
+    "target",
+    "mode",
+    "messages",
+    "threads",
+    "approvals",
+    "commands",
+    "notifications",
+    "ask_human"
+  ]
+}

@@ -1,0 +1,38 @@
+[package]
+name = "otto-package-discord"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+
+[workspace]
+resolver = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"
+
+[lib]
+name = "otto_channel_discord"
+path = "src/lib.rs"
+
+[[bin]]
+name = "otto-channel-discord"
+path = "src/bin/otto-channel-discord.rs"
+
+[dependencies]
+futures-util = "0.3.32"
+otto-extension-sdk = { git = "ssh://git@github.com/jpiepkow/otto.git", tag = "sdk-v0.1.0" }
+otto-provider-runtime = { git = "ssh://git@github.com/jpiepkow/otto.git", tag = "sdk-v0.1.0" }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+thiserror = "2.0.18"
+time = { version = "0.3.47", features = ["serde", "formatting", "parsing"] }
+tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros", "time", "sync", "process", "io-util", "io-std"] }
+
+[dev-dependencies]
+anyhow = "1.0.102"
+assert_cmd = "2.2.2"
