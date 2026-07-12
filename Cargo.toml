@@ -23,8 +23,8 @@ name = "otto-channel-discord"
 
 [dependencies]
 futures-util = "0.3.32"
-otto-extension-sdk = { git = "https://github.com/jpiepkow/otto.git", rev = "a5bec683030f361cead311a269179fa3bc09bc63" }
-otto-provider-runtime = { git = "https://github.com/jpiepkow/otto.git", rev = "a5bec683030f361cead311a269179fa3bc09bc63" }
+otto-extension-sdk = { git = "https://github.com/jpiepkow/otto.git", rev = "19c1ac6b0866ad8b05208b2d6108640b22704a3d" }
+otto-provider-runtime = { git = "https://github.com/jpiepkow/otto.git", rev = "19c1ac6b0866ad8b05208b2d6108640b22704a3d" }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
 thiserror = "2.0.18"

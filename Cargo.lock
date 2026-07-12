@@ -1429,7 +1429,7 @@ dependencies = [
 [[package]]
 name = "otto-core"
 version = "0.1.0"
-source = "git+https://github.com/jpiepkow/otto.git?rev=a5bec683030f361cead311a269179fa3bc09bc63#a5bec683030f361cead311a269179fa3bc09bc63"
+source = "git+https://github.com/jpiepkow/otto.git?rev=19c1ac6b0866ad8b05208b2d6108640b22704a3d#19c1ac6b0866ad8b05208b2d6108640b22704a3d"
 dependencies = [
  "jsonschema",
  "schemars",
@@ -1445,7 +1445,7 @@ dependencies = [
 [[package]]
 name = "otto-extension-runtime"
 version = "0.1.0"
-source = "git+https://github.com/jpiepkow/otto.git?rev=a5bec683030f361cead311a269179fa3bc09bc63#a5bec683030f361cead311a269179fa3bc09bc63"
+source = "git+https://github.com/jpiepkow/otto.git?rev=19c1ac6b0866ad8b05208b2d6108640b22704a3d#19c1ac6b0866ad8b05208b2d6108640b22704a3d"
 dependencies = [
  "flate2",
  "otto-core",
@@ -1468,7 +1468,7 @@ dependencies = [
 [[package]]
 name = "otto-extension-sdk"
 version = "0.1.0"
-source = "git+https://github.com/jpiepkow/otto.git?rev=a5bec683030f361cead311a269179fa3bc09bc63#a5bec683030f361cead311a269179fa3bc09bc63"
+source = "git+https://github.com/jpiepkow/otto.git?rev=19c1ac6b0866ad8b05208b2d6108640b22704a3d#19c1ac6b0866ad8b05208b2d6108640b22704a3d"
 dependencies = [
  "base64",
  "chrono",
@@ -1502,7 +1502,7 @@ dependencies = [
 [[package]]
 name = "otto-provider-runtime"
 version = "0.1.0"
-source = "git+https://github.com/jpiepkow/otto.git?rev=a5bec683030f361cead311a269179fa3bc09bc63#a5bec683030f361cead311a269179fa3bc09bc63"
+source = "git+https://github.com/jpiepkow/otto.git?rev=19c1ac6b0866ad8b05208b2d6108640b22704a3d#19c1ac6b0866ad8b05208b2d6108640b22704a3d"
 dependencies = [
  "futures-util",
  "jsonschema",
@@ -1524,11 +1524,12 @@ dependencies = [
 [[package]]
 name = "otto-store-sqlite"
 version = "0.1.0"
-source = "git+https://github.com/jpiepkow/otto.git?rev=a5bec683030f361cead311a269179fa3bc09bc63#a5bec683030f361cead311a269179fa3bc09bc63"
+source = "git+https://github.com/jpiepkow/otto.git?rev=19c1ac6b0866ad8b05208b2d6108640b22704a3d#19c1ac6b0866ad8b05208b2d6108640b22704a3d"
 dependencies = [
  "otto-core",
  "serde",
  "serde_json",
+ "sha2",
  "sqlx",
  "thiserror",
  "time",
