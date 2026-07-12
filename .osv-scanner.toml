@@ -1,0 +1,10 @@
+# Otto package OSV policy.
+# Reviewed vulnerability exceptions must be scoped to package lockfile contents.
+
+[[PackageOverrides]]
+name = "rsa"
+version = "0.9.10"
+ecosystem = "crates.io"
+vulnerability.ignore = true
+effectiveUntil = 2026-10-12
+reason = "SEC-OSV-RSA-001: rsa is present through optional sqlx-mysql lockfile metadata; no fixed rsa release is available."
